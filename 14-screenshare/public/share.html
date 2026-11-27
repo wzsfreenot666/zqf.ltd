@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>共享屏幕 · Web 屏幕共享</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand">Web 屏幕共享</span>
+    <div class="mode-control">
+      <span>网络</span>
+      <select id="modeSelect">
+        <option value="auto">自动</option>
+        <option value="lan">局域网</option>
+        <option value="wan">外网</option>
+      </select>
+      <span id="modeHint"></span>
+    </div>
+    <a class="topbar-note" href="/">返回首页</a>
+  </header>
+
+  <main class="app">
+    <div class="row-between" style="margin-bottom:18px">
+      <div>
+        <h1>共享屏幕</h1>
+        <div class="muted small">房间创建后即可把邀请链接发给观看端</div>
+      </div>
+    </div>
+
+    <div class="grid-main">
+      <section class="card">
+        <div class="video-wrap">
+          <video id="localVideo" autoplay muted playsinline></video>
+          <div id="previewPlaceholder" class="placeholder">
+            <div class="placeholder-inner">
+              <div style="font-size:14px;margin-bottom:8px">还没有开始共享</div>
+              <div class="muted">点击「开始共享」，在浏览器弹窗中选择屏幕、窗口或标签页</div>
+            </div>
+          </div>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <button id="startBtn" class="btn btn-primary" type="button">开始共享</button>
+          <button id="stopBtn" class="btn btn-danger" type="button" disabled>停止共享</button>
+          <span id="status" class="status" role="status">正在连接信令服务…</span>
+        </div>
+      </section>
+
+      <aside class="card stack">
+        <div>
+          <h2>房间信息</h2>
+          <div id="roomCode" class="room-code">------</div>
+          <a id="viewLink" class="invite-url" href="#" target="_blank" rel="noopener">等待分配房间…</a>
+          <button id="copyBtn" class="btn" type="button" style="margin-top:10px">复制邀请链接</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div>
+          <h2>采集设置</h2>
+          <div class="field">
+            <label for="contentHint">画面偏好</label>
+            <select id="contentHint">
+              <option value="detail">清晰优先（文档 / 代码）</option>
+              <option value="motion" selected>流畅优先（视频 / 动画）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="frameRate">帧率上限</label>
+            <select id="frameRate">
+              <option value="5">5 fps</option>
+              <option value="15">15 fps</option>
+              <option value="30" selected>30 fps</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="checkbox"><input id="lowLatency" type="checkbox" checked> 低延迟模式（推荐）</label>
+          </div>
+          <div class="field">
+            <label class="checkbox"><input id="withAudio" type="checkbox"> 尝试同时捕获系统音频</label>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div>
+          <h2>观看端 <span id="viewerCount" class="muted small">0 / 12</span></h2>
+          <ul id="viewerList" class="list">
+            <li class="muted">暂无观看端</li>
+          </ul>
+        </div>
+
+        <div class="divider"></div>
+
+        <div>
+          <h2>文件互传</h2>
+          <input id="fileInput" type="file" multiple>
+          <button id="sendFileBtn" class="btn" type="button" style="margin-top:10px">发送给所有观看端</button>
+          <ul id="transferList" class="list transfer-list"></ul>
+          <div class="small muted" style="margin-top:8px">点对点传输，单个文件最大 100MB。</div>
+        </div>
+
+        <div class="notice">停止共享后房间会保留；重新开始共享时，已打开链接的观看端会自动重新接收画面。</div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/common.js"></script>
+  <script src="/transfer.js"></script>
+  <script src="/share.js"></script>
+</body>
+</html>

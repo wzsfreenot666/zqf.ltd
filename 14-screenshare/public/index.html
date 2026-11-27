@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web 屏幕共享 · 初版</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand">Web 屏幕共享</span>
+    <div class="mode-control">
+      <span>网络</span>
+      <select id="modeSelect">
+        <option value="auto">自动</option>
+        <option value="lan">局域网</option>
+        <option value="wan">外网</option>
+      </select>
+      <span id="modeHint"></span>
+    </div>
+    <span class="topbar-note">getDisplayMedia + WebRTC · 初版</span>
+  </header>
+
+  <main class="app">
+    <section class="card hero">
+      <h1>把你的屏幕分享给另一个浏览器</h1>
+      <p>共享端打开一个页面并授权捕获屏幕，观看端只需点开链接。画面走 WebRTC 点对点传输，服务器只负责交换连接信息。</p>
+      <div class="notice">运行要求：桌面版 Chrome / Edge / Firefox / Safari，且页面处于 HTTPS 或 localhost 环境。</div>
+      <div class="field">
+        <label for="serverOriginInput">信令服务地址（可选）</label>
+        <input id="serverOriginInput" type="text" placeholder="http://192.168.1.10:3000 或 https://你的域名">
+        <div class="small muted" style="margin-top:6px">留空则使用当前网址。局域网让别人观看时填你的局域网地址；外网可填公网地址。</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>创建共享房间</h2>
+        <p class="muted small">你会拿到一个 6 位房间号和邀请链接。点击开始共享后，选择要分享的屏幕、窗口或标签页。</p>
+        <a class="btn btn-primary" href="/share.html">开始共享</a>
+      </div>
+
+      <div class="card">
+        <h2>加入观看</h2>
+        <p class="muted small">输入共享端给你的房间号，打开后等待对方开始共享即可。</p>
+        <form id="joinForm" class="row">
+          <input type="text" id="roomInput" maxlength="6" placeholder="例如 A7K2M9" autocomplete="off" style="flex:1;min-width:150px;text-transform:uppercase">
+          <button class="btn btn-primary" type="submit">加入观看</button>
+        </form>
+        <div id="joinError" class="status" role="status"></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+    <section class="card">
+      <h2>这一版包含什么</h2>
+      <ul class="list">
+        <li>一个共享端，最多 12 个观看端（可用环境变量调整）</li>
+        <li>屏幕/窗口/标签页捕获，可选系统音频，可选清晰度优先或流畅度优先</li>
+        <li>自动建房、邀请链接、观看端列表、停止共享后自动复位</li>
+        <li>可配置 TURN 服务，应对对称 NAT / 企业网络</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('joinForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var code = document.getElementById('roomInput').value.trim().toUpperCase();
+      if (!/^[A-Z2-9]{6}$/.test(code)) {
+        document.getElementById('joinError').textContent = '请输入 6 位房间号（字母 A-Z、数字 2-9）。';
+        document.getElementById('joinError').dataset.kind = 'error';
+        return;
+      }
+      location.href = '/view.html?room=' + encodeURIComponent(code);
+    });
+  </script>
+</body>
+</html>
