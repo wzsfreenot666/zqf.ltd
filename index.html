@@ -1,24 +1,25 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090b0d">
 <title>zqf.ltd · 在线工具</title>
 <style>
-:root{--bg:#090b0d;--surface:#0e1114;--surface-2:#12161a;--line:#242a30;--line-soft:#191e23;--txt:#edf1f3;--muted:#7b868f;--dim:#4d5861;--accent:#67d7e5;--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+:root{--bg:#f5f7f9;--surface:#ffffff;--surface-2:#eef1f4;--line:#d8dee4;--line-soft:#e9edf1;--txt:#1b2026;--muted:#63707c;--dim:#98a2ac;--accent:#0f7688;--card-bg:rgba(255,255,255,.72);--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+[data-theme="dark"]{--bg:#090b0d;--surface:#0e1114;--surface-2:#12161a;--line:#242a30;--line-soft:#191e23;--txt:#edf1f3;--muted:#7b868f;--dim:#4d5861;--accent:#67d7e5;--card-bg:rgba(9,11,13,.72)}
 *{margin:0;padding:0;box-sizing:border-box}body{background:var(--bg);color:var(--txt);font-family:var(--sans);min-height:100vh}body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);background-size:48px 48px;opacity:.22;mask-image:linear-gradient(to bottom,black,transparent 75%)}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.wrap{width:min(1120px,100%);margin:auto;padding:0 32px}header{height:82px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font:700 16px var(--mono);letter-spacing:.08em}.brand-mark{width:30px;height:30px;border:1px solid var(--accent);display:grid;place-items:center;color:var(--accent);font-size:12px}.status{display:flex;align-items:center;gap:9px;color:var(--muted);font:10px var(--mono);letter-spacing:.12em}.status i{width:5px;height:5px;background:var(--accent)}
+.wrap{width:min(1120px,100%);margin:auto;padding:0 32px}header{height:82px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font:700 16px var(--mono);letter-spacing:.08em}.brand-mark{width:30px;height:30px;border:1px solid var(--accent);display:grid;place-items:center;color:var(--accent);font-size:12px}.head-right{display:flex;align-items:center;gap:20px}.status{display:flex;align-items:center;gap:9px;color:var(--muted);font:10px var(--mono);letter-spacing:.12em}.status i{width:5px;height:5px;background:var(--accent)}.theme-btn{width:30px;height:30px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center;transition:color .18s,border-color .18s}.theme-btn:hover{color:var(--accent);border-color:var(--accent)}.theme-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5}
 .hero{display:grid;grid-template-columns:1fr 260px;gap:40px;padding:76px 0 64px;border-bottom:1px solid var(--line)}.eyebrow{font:10px var(--mono);letter-spacing:.18em;color:var(--accent);margin-bottom:20px}.hero h1{font-size:clamp(38px,6vw,68px);font-weight:600;line-height:1.12;letter-spacing:-.045em}.hero h1 span{color:var(--muted)}.hero p{color:var(--muted);font-size:14px;line-height:1.8;max-width:530px;margin-top:24px}.hero-meta{align-self:end;border-left:1px solid var(--line);padding-left:24px}.metric{padding:12px 0}.metric b{display:block;font:500 25px var(--mono);margin-bottom:6px}.metric span{font:10px var(--mono);letter-spacing:.1em;color:var(--dim)}
 .section-head{display:flex;align-items:center;justify-content:space-between;padding:24px 0 18px;font:10px var(--mono);letter-spacing:.14em;color:var(--muted)}.section-head span:last-child{color:var(--dim)}
-.grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}.card{position:relative;min-height:320px;padding:30px;color:inherit;text-decoration:none;display:flex;flex-direction:column;background:rgba(9,11,13,.72);transition:background .18s}.card+.card{border-left:1px solid var(--line)}.card:hover{background:var(--surface)}.card.wide{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);min-height:220px}.card.wide .glyph{width:52px;height:52px}.card-top{display:flex;justify-content:space-between;align-items:flex-start}.num{font:10px var(--mono);letter-spacing:.12em;color:var(--dim)}.glyph{width:62px;height:62px;color:var(--muted);transition:color .18s}.glyph svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1}.card:hover .glyph{color:var(--accent)}.card h2{font:600 25px var(--mono);letter-spacing:.04em;margin-top:30px}.card .cn{font-size:13px;color:var(--txt);margin-top:8px}.card p{font-size:13px;line-height:1.75;color:var(--muted);margin-top:18px;max-width:390px}.tags{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px}.tags span{font:10px var(--mono);color:var(--dim)}.tags span::before{content:"/";color:var(--accent);margin-right:6px}.go{margin-top:auto;padding-top:28px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}.go .ar{font:18px var(--mono);color:var(--accent);transition:transform .18s}.card:hover .ar{transform:translate(3px,-3px)}
+.grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}.card{position:relative;min-height:320px;padding:30px;color:inherit;text-decoration:none;display:flex;flex-direction:column;background:var(--card-bg);transition:background .18s}.card+.card{border-left:1px solid var(--line)}.card:hover{background:var(--surface)}.card.wide{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);min-height:220px}.card.wide .glyph{width:52px;height:52px}.card-top{display:flex;justify-content:space-between;align-items:flex-start}.num{font:10px var(--mono);letter-spacing:.12em;color:var(--dim)}.glyph{width:62px;height:62px;color:var(--muted);transition:color .18s}.glyph svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1}.card:hover .glyph{color:var(--accent)}.card h2{font:600 25px var(--mono);letter-spacing:.04em;margin-top:30px}.card .cn{font-size:13px;color:var(--txt);margin-top:8px}.card p{font-size:13px;line-height:1.75;color:var(--muted);margin-top:18px;max-width:390px}.tags{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px}.tags span{font:10px var(--mono);color:var(--dim)}.tags span::before{content:"/";color:var(--accent);margin-right:6px}.go{margin-top:auto;padding-top:28px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}.go .ar{font:18px var(--mono);color:var(--accent);transition:transform .18s}.card:hover .ar{transform:translate(3px,-3px)}
 footer{display:flex;justify-content:space-between;gap:20px;color:var(--dim);font:10px var(--mono);letter-spacing:.08em;line-height:1.8;padding:30px 0 42px}footer b{font-weight:400;color:var(--muted)}
 @media(max-width:700px){.wrap{padding:0 18px}header{height:68px}.hero{grid-template-columns:1fr;padding:48px 0 40px;gap:28px}.hero-meta{display:flex;border-left:0;border-top:1px solid var(--line-soft);padding:16px 0 0;gap:34px}.metric{padding:0}.metric b{font-size:20px}.grid{grid-template-columns:1fr}.card{min-height:290px;padding:24px}.card+.card{border-left:0;border-top:1px solid var(--line)}.glyph{width:52px;height:52px}.status{font-size:9px}footer{flex-direction:column;gap:8px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><div class="brand"><span class="brand-mark">Z/</span>zqf.ltd</div><div class="status"><i></i>7 PROJECTS / ONLINE</div></header>
+  <header><div class="brand"><span class="brand-mark">Z/</span>zqf.ltd</div><div class="head-right"><div class="status"><i></i>7 PROJECTS / ONLINE</div><button class="theme-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></header>
   <section class="hero"><div><div class="eyebrow">LOCAL-FIRST WEB UTILITIES</div><h1>简单、可靠，<br><span>打开就能用。</span></h1><p>从日常工具、精密时钟，到文件加密、网址导航、云端网盘、实时屏幕共享与技术手记。工具数据只在浏览器处理，网盘文件存于云端、跨设备可取。</p></div><div class="hero-meta"><div class="metric"><b>7</b><span>PROJECTS</span></div><div class="metric"><b>24</b><span>LOCAL TOOLS</span></div><div class="metric"><b>KV</b><span>CLOUD DRIVE</span></div></div></section>
   <div class="section-head"><span>SELECT A PROJECT</span><span>01 — 07</span></div>
   <main class="grid">
@@ -32,5 +33,25 @@ footer{display:flex;justify-content:space-between;gap:20px;color:var(--dim);font
   </main>
   <footer><span><b>ZQF.LTD</b> / BROWSER-BASED UTILITIES</span><span>NO ACCOUNT · NO TRACKING · NO UPLOAD</span></footer>
 </div>
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById('themeBtn'),meta=document.querySelector('meta[name="theme-color"]');
+  var ICON={moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'};
+  function apply(t){
+    root.setAttribute('data-theme',t);
+    btn.innerHTML='<svg viewBox="0 0 24 24">'+(t==='dark'?ICON.sun:ICON.moon)+'</svg>';
+    btn.title=t==='dark'?'切换到浅色':'切换到深色';
+    if(meta)meta.setAttribute('content',t==='dark'?'#090b0d':'#f5f7f9');
+  }
+  var saved='';
+  try{saved=localStorage.getItem('zqf-theme')||'';}catch(e){}
+  apply(saved==='dark'?'dark':'light');
+  btn.addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    apply(next);
+    try{localStorage.setItem('zqf-theme',next);}catch(e){}
+  });
+})();
+</script>
 </body>
 </html>
