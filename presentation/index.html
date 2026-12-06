@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f7f9">
+<title>TOP BARRY · 人物介绍 — zqf.ltd</title>
+<style>
+:root{--bg:#f5f7f9;--surface:#fff;--line:#d8dee4;--txt:#1b2026;--muted:#63707c;--accent:#0f7688;--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%}body{background:var(--bg);color:var(--txt);font-family:var(--sans);display:flex;flex-direction:column}
+header{height:56px;flex:none;border-bottom:1px solid var(--line);background:var(--surface);display:flex;align-items:center;padding:0 24px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font:700 14px var(--mono);letter-spacing:.08em;color:var(--txt);text-decoration:none}
+.brand-mark{width:26px;height:26px;border:1px solid var(--accent);display:grid;place-items:center;color:var(--accent);font-size:11px}
+.sep{width:1px;height:18px;background:var(--line)}
+.title{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acts{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+.acts a,.acts button{font:11px var(--mono);letter-spacing:.04em;color:var(--muted);text-decoration:none;border:1px solid var(--line);background:transparent;padding:7px 11px;cursor:pointer;transition:color .18s,border-color .18s}
+.acts a:hover,.acts button:hover{color:var(--accent);border-color:var(--accent)}
+main{flex:1;min-height:0;padding:14px;display:flex}
+.frame-wrap{width:100%;height:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:700px){header{padding:0 14px;gap:10px}.title{display:none}.acts a,.acts button{padding:6px 9px;font-size:10px}main{padding:8px}.frame-wrap{border-radius:7px}}
+</style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../"><span class="brand-mark">Z/</span>zqf.ltd</a>
+    <span class="sep"></span>
+    <span class="title">TOP BARRY — 人物介绍</span>
+    <div class="acts">
+      <button id="fullBtn">全屏</button>
+      <a href="https://4mnu6qzbexgdv.doubao.link/app/app_17kd4n2tapq?theme=light" target="_blank" rel="noopener">原页面 ↗</a>
+    </div>
+  </header>
+  <main>
+    <div class="frame-wrap" id="wrap">
+      <iframe id="frame" src="https://4mnu6qzbexgdv.doubao.link/app/app_17kd4n2tapq?theme=light" title="TOP BARRY — 人物介绍" allow="fullscreen; autoplay; clipboard-read; clipboard-write"></iframe>
+    </div>
+  </main>
+<script>
+document.getElementById('fullBtn').addEventListener('click',function(){
+  var w=document.getElementById('wrap');
+  if(document.fullscreenElement){document.exitFullscreen();}
+  else if(w.requestFullscreen){w.requestFullscreen();}
+});
+</script>
+</body>
+</html>
