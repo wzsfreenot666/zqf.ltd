@@ -30,11 +30,33 @@ footer{display:flex;justify-content:space-between;gap:20px;color:var(--dim);font
 .promo:hover .promo-btn .ar{transform:translate(3px,-3px)}
 @media(max-width:700px){.promo{flex-direction:column;align-items:flex-start;padding:24px 20px;gap:20px}.promo-btn{padding:11px 16px}}
 /* ===== /TEMP PROMO ===== */
+/* ===== CODE GATE 代码入口（可独立删除/扩展）===== */
+.brand-mark{cursor:pointer;user-select:none;transition:color .18s,border-color .18s,background .18s}
+.brand-mark:hover{background:var(--accent);color:var(--bg)}
+.code-gate{position:fixed;top:66px;left:32px;z-index:100;width:272px;background:var(--surface);border:1px solid var(--line);box-shadow:0 14px 36px rgba(0,0,0,.16);padding:16px;display:none}
+.code-gate.open{display:block}
+.code-gate label{display:block;font:10px var(--mono);letter-spacing:.14em;color:var(--muted);margin-bottom:10px}
+.code-gate-row{display:flex;gap:8px}
+.code-gate input{flex:1;min-width:0;height:36px;padding:0 10px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font:14px var(--mono);outline:none}
+.code-gate input:focus{border-color:var(--accent)}
+.code-gate button{height:36px;padding:0 14px;border:1px solid var(--accent);background:transparent;color:var(--accent);font:11px var(--mono);letter-spacing:.1em;cursor:pointer;transition:background .18s,color .18s}
+.code-gate button:hover{background:var(--accent);color:var(--bg)}
+.code-gate-msg{min-height:14px;margin-top:10px;font:10px var(--mono);color:var(--dim)}
+.code-gate-msg.err{color:#e05a5a}
+@media(max-width:700px){.code-gate{left:18px;top:56px;width:calc(100% - 36px);max-width:300px}}
+/* ===== /CODE GATE ===== */
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><div class="brand"><span class="brand-mark">Z/</span>zqf.ltd</div><div class="head-right"><div class="status"><i></i>8 PROJECTS / ONLINE</div><button class="theme-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></header>
+  <header><div class="brand"><span class="brand-mark" id="codeGateBtn" title="代码入口" role="button" tabindex="0" aria-label="代码入口">Z/</span>zqf.ltd</div><div class="head-right"><div class="status"><i></i>8 PROJECTS / ONLINE</div><button class="theme-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></header>
+  <!-- ===== CODE GATE 代码入口浮层 ===== -->
+  <div class="code-gate" id="codeGate" role="dialog" aria-label="代码入口">
+    <label for="codeInput">输入代码 / ENTER CODE</label>
+    <div class="code-gate-row"><input id="codeInput" type="text" inputmode="text" placeholder="例如 001" autocomplete="off" spellcheck="false" maxlength="16"><button id="codeGo" type="button">前往</button></div>
+    <div class="code-gate-msg" id="codeMsg"></div>
+  </div>
+  <!-- ===== /CODE GATE ===== -->
   <!-- ===== TEMP PROMO 临时入口（删除时从这一行删到 /TEMP PROMO 那行，连同上方 CSS 段）===== -->
   <a class="promo" href="./presentation/index.html">
     <div class="promo-l">
@@ -78,6 +100,30 @@ footer{display:flex;justify-content:space-between;gap:20px;color:var(--dim);font
     try{localStorage.setItem('zqf-theme',next);}catch(e){}
   });
 })();
+/* ===== CODE GATE 交互逻辑（新增代码只需在 CODES 里加一行）===== */
+(function(){
+  // 代码 → 目标网址映射。key 统一用小写；新增形如 '002':'https://...'
+  var CODES={ '001':'https://slides.zqf.ltd/' };
+  var gateBtn=document.getElementById('codeGateBtn'),
+      gate=document.getElementById('codeGate'),
+      input=document.getElementById('codeInput'),
+      go=document.getElementById('codeGo'),
+      msg=document.getElementById('codeMsg');
+  function open(){ gate.classList.add('open'); msg.textContent=''; input.value=''; input.focus(); }
+  function close(){ gate.classList.remove('open'); }
+  function submit(){
+    var code=(input.value||'').trim().toLowerCase();
+    if(!CODES[code]){ msg.textContent='无效代码：'+(code||'空'); msg.className='code-gate-msg err'; input.focus(); return; }
+    location.href=CODES[code];
+  }
+  gateBtn.addEventListener('click',function(e){ e.stopPropagation(); gate.classList.contains('open')?close():open(); });
+  gateBtn.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
+  go.addEventListener('click',submit);
+  input.addEventListener('keydown',function(e){ if(e.key==='Enter'){ submit(); } });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ close(); } });
+  document.addEventListener('click',function(e){ if(!gate.contains(e.target)&&e.target!==gateBtn){ close(); } });
+})();
+/* ===== /CODE GATE ===== */
 </script>
 </body>
 </html>
