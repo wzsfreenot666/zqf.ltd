@@ -38,7 +38,7 @@ const PROVIDERS = {
     endpoint: 'https://open.bigmodel.cn/api/paas/v4/chat/completions',
     secret: 'ZHIPU_KEY',
     defaultModel: 'glm-4.7-flash',
-    models: ['glm-4.7-flash', 'glm-4.6v-flash', 'glm-4.5-air'],
+    models: ['glm-4.7-flash', 'glm-4-flash', 'glm-4.6v-flash'],
     tier: 'permanent',
     tierLabel: '永久免费',
     free: 'GLM-4.7-Flash（200K 上下文）、GLM-4.6V-Flash 输入/输出/缓存全免费，无到期日。',
