@@ -1,0 +1,13 @@
+name = "ai-cf"
+main = "index.js"
+compatibility_date = "2026-12-18"
+
+[assets]
+directory = "./public"
+
+[[kv_namespaces]]
+binding = "AI_KV"
+id = "8b86d23266d84cbf8531141b14f3f4b0"
+
+[ai]
+binding = "AI"

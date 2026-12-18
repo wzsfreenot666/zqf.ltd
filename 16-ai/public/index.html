@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f7f9">
+<title>AI 对话 · zqf.ltd</title>
+<script src="./lib/marked.min.js"></script>
+<style>
+:root{--bg:#f5f7f9;--surface:#fff;--surface-2:#eef1f4;--line:#d8dee4;--line-soft:#e9edf1;--txt:#1b2026;--muted:#63707c;--dim:#98a2ac;--accent:#0f7688;--good:#1a8a5a;--bubble-u:#0f7688;--bubble-a:#fff;--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+[data-theme="dark"]{--bg:#090b0d;--surface:#0e1114;--surface-2:#12161a;--line:#242a30;--line-soft:#191e23;--txt:#edf1f3;--muted:#7b868f;--dim:#4d5861;--accent:#67d7e5;--good:#4fcf95;--bubble-u:#16414a;--bubble-a:#0e1114}
+*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%}body{background:var(--bg);color:var(--txt);font-family:var(--sans);display:flex;flex-direction:column;min-height:100vh}
+header{height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;flex:none}
+.brand{display:flex;align-items:center;gap:12px;font:700 15px var(--mono);letter-spacing:.08em}.brand-mark{width:28px;height:28px;border:1px solid var(--accent);display:grid;place-items:center;color:var(--accent);font-size:11px}.brand small{font:10px var(--mono);color:var(--dim);letter-spacing:.1em;margin-left:4px}
+.head-right{display:flex;align-items:center;gap:10px}.icon-btn{height:32px;padding:0 12px;border:1px solid var(--line);background:transparent;color:var(--muted);font:10px var(--mono);letter-spacing:.08em;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:color .18s,border-color .18s}.icon-btn:hover{color:var(--accent);border-color:var(--accent)}.icon-btn.rec{border-color:var(--accent);color:var(--accent)}.icon-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6}
+.chat{flex:1;overflow-y:auto;padding:28px 20px 40px;scroll-behavior:smooth}.chat-inner{width:min(860px,100%);margin:auto;display:flex;flex-direction:column;gap:26px}
+.empty{margin:auto;text-align:center;padding:40px 0 24px;color:var(--dim)}.empty .mark{font:600 46px var(--mono);color:var(--line);letter-spacing:-.05em}.empty h1{font:500 20px var(--mono);color:var(--muted);margin:18px 0 8px}.empty p{font-size:13px;line-height:1.8}
+.pick{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}.pick button{border:1px solid var(--line);background:var(--surface);color:var(--muted);font:12px var(--sans);padding:9px 14px;cursor:pointer;transition:.18s}.pick button:hover{border-color:var(--accent);color:var(--accent)}.pick button b{color:var(--good);font:10px var(--mono);margin-left:6px}
+.msg{display:flex;gap:14px;align-items:flex-start}.msg.user{flex-direction:row-reverse}.avatar{width:30px;height:30px;flex:none;border:1px solid var(--line);display:grid;place-items:center;font:11px var(--mono);color:var(--muted);background:var(--surface)}.msg.user .avatar{border-color:var(--accent);color:var(--accent)}
+.bubble{max-width:calc(100% - 60px);padding:14px 18px;line-height:1.75;font-size:14px;border:1px solid var(--line);background:var(--bubble-a);overflow-wrap:anywhere}.msg.user .bubble{background:var(--bubble-u);border-color:var(--bubble-u);color:#fff}
+.bubble .md>*:first-child{margin-top:0}.bubble .md>*:last-child{margin-bottom:0}.bubble .md p{margin:0 0 12px}.bubble .md h1,.bubble .md h2,.bubble .md h3{font-size:15px;font-weight:600;margin:16px 0 8px}.bubble .md ul,.bubble .md ol{padding-left:20px;margin:8px 0}.bubble .md li{margin:4px 0}.bubble .md a{color:var(--accent)}.bubble .md code{font:12px var(--mono);background:var(--surface-2);padding:2px 5px;border-radius:2px}.bubble .md pre{background:var(--surface-2);padding:14px;margin:12px 0;overflow-x:auto;border:1px solid var(--line-soft)}.bubble .md pre code{background:transparent;padding:0}.bubble .md blockquote{border-left:2px solid var(--accent);padding-left:12px;color:var(--muted);margin:10px 0}.bubble .md table{border-collapse:collapse;margin:10px 0;font-size:13px}.bubble .md th,.bubble .md td{border:1px solid var(--line);padding:6px 10px}
+.caret{display:inline-block;width:7px;height:14px;background:var(--accent);margin-left:2px;vertical-align:-2px;animation:blink .9s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.err{border:1px solid #e05a5a;color:#e05a5a;padding:14px 18px;font-size:13px;line-height:1.7;max-width:calc(100% - 60px)}
+.composer{flex:none;border-top:1px solid var(--line);padding:14px 20px 18px;background:var(--surface)}.composer-inner{width:min(860px,100%);margin:auto}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}.sel{height:30px;border:1px solid var(--line);background:var(--bg);color:var(--muted);font:11px var(--mono);padding:0 8px;outline:none;cursor:pointer}.sel:focus{border-color:var(--accent)}.bar .hint{font:10px var(--mono);color:var(--dim);margin-left:auto}
+.inputrow{display:flex;gap:10px;align-items:flex-end}textarea{flex:1;min-height:48px;max-height:160px;resize:none;border:1px solid var(--line);background:var(--bg);color:var(--txt);font:14px var(--sans);padding:14px;outline:none;line-height:1.6}textarea:focus{border-color:var(--accent)}.send{height:48px;padding:0 22px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:12px var(--mono);letter-spacing:.08em;cursor:pointer;transition:opacity .18s}.send:hover{opacity:.85}.send:disabled{opacity:.4;cursor:not-allowed}
+/* 推荐目录抽屉 */
+.drawer-mask{position:fixed;inset:0;background:rgba(0,0,0,.32);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}.drawer-mask.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .25s;z-index:41;display:flex;flex-direction:column}.drawer.open{transform:none}
+.drawer-hd{height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex:none}.drawer-hd h2{font:600 14px var(--mono);letter-spacing:.06em}.drawer-close{border:none;background:transparent;color:var(--muted);font:22px var(--mono);cursor:pointer;line-height:1}
+.drawer-bd{overflow-y:auto;padding:20px}.rec-box{border:1px solid var(--line);background:var(--surface);padding:16px 18px;margin-bottom:18px}.rec-box h3{font:600 13px var(--sans);margin-bottom:8px;color:var(--txt)}.rec-box p{font-size:12.5px;line-height:1.8;color:var(--muted)}.rec-avoid{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}.rec-avoid h4{font:600 11px var(--mono);color:#c05a5a;letter-spacing:.06em;margin-bottom:6px}.rec-avoid li{font-size:12px;line-height:1.7;color:var(--muted);list-style:none;padding-left:14px;position:relative;margin:5px 0}.rec-avoid li:before{content:'×';position:absolute;left:0;color:#c05a5a}
+.pcard{border:1px solid var(--line);background:var(--surface);margin-bottom:12px;padding:14px 16px}.pcard.rec{border-left:3px solid var(--good)}.pcard-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pcard-rank{font:600 11px var(--mono);color:var(--dim)}.pcard-name{font:600 14px var(--sans);color:var(--txt)}.tier{font:10px var(--mono);padding:2px 7px;border:1px solid var(--line);color:var(--muted)}.tier.permanent{color:var(--good);border-color:var(--good)}.tier.daily{color:var(--accent);border-color:var(--accent)}.pcard-free{font-size:12.5px;line-height:1.7;color:var(--txt);margin:10px 0 8px}.pcard-meta{font:11px var(--mono);color:var(--muted);line-height:1.8}.pcard-meta b{color:var(--dim);font-weight:400}.pcard-pn{font-size:12px;color:var(--muted);line-height:1.7;margin-top:8px}.pcard-pn .pro{color:var(--good)}.pcard-use{margin-top:10px;border:1px solid var(--line);background:transparent;color:var(--accent);font:11px var(--mono);padding:6px 12px;cursor:pointer}.pcard-use:hover{border-color:var(--accent)}
+@media(max-width:700px){header{padding:0 16px}.brand small{display:none}.chat{padding:20px 12px 30px}.composer{padding:12px 12px 14px}.bubble{max-width:calc(100% - 44px);padding:12px 14px}.bar .hint{display:none}.send{padding:0 16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="brand-mark">Z/</span>AI <small>CONVERSATION</small></div>
+  <div class="head-right">
+    <button class="icon-btn rec" id="recBtn" title="模型推荐目录"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.6H22l-6 4.4 2.3 6.6L12 15.4 5.7 19.6 8 13l-6-4.4h7.6z"/></svg>选型</button>
+    <button class="icon-btn" id="clearBtn" title="清空对话"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>清空</button>
+    <button class="icon-btn" id="themeBtn" title="切换深浅色"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+<div class="chat" id="chat"><div class="chat-inner" id="chatInner">
+  <div class="empty" id="empty"><div class="mark">Z/</div><h1>有什么可以帮你？</h1><p>选择模型、输入问题开始对话。<br>支持多轮上下文、Markdown 与流式输出。</p>
+    <div class="pick" id="quickPick"></div>
+  </div>
+</div></div>
+<div class="composer"><div class="composer-inner">
+  <div class="bar">
+    <select class="sel" id="providerSel" title="模型厂商"></select>
+    <select class="sel" id="modelSel" title="模型"></select>
+    <span class="hint" id="statusHint"></span>
+  </div>
+  <div class="inputrow"><textarea id="input" placeholder="输入消息… Enter 发送，Shift+Enter 换行" rows="1"></textarea><button class="send" id="sendBtn">发送</button></div>
+</div></div>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-hd"><h2>模型选型 · 免费目录</h2><button class="drawer-close" id="drawerClose">×</button></div>
+  <div class="drawer-bd" id="drawerBd"></div>
+</aside>
+
+<script>
+(function(){
+  var root=document.documentElement,themeBtn=document.getElementById('themeBtn'),meta=document.querySelector('meta[name="theme-color"]');
+  var ICON={moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4-1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'};
+  function apply(t){root.setAttribute('data-theme',t);themeBtn.innerHTML='<svg viewBox="0 0 24 24">'+(t==='dark'?ICON.sun:ICON.moon)+'</svg>';themeBtn.title=t==='dark'?'切换到浅色':'切换到深色';if(meta)meta.setAttribute('content',t==='dark'?'#090b0d':'#f5f7f9');}
+  var saved='';try{saved=localStorage.getItem('zqf-theme')||'';}catch(e){}
+  apply(saved==='dark'?'dark':'light');
+  themeBtn.addEventListener('click',function(){var next=root.getAttribute('data-theme')==='dark'?'light':'dark';apply(next);try{localStorage.setItem('zqf-theme',next);}catch(e){}});
+})();
+
+(function(){
+  var chat=document.getElementById('chat'),inner=document.getElementById('chatInner'),empty=document.getElementById('empty');
+  var input=document.getElementById('input'),sendBtn=document.getElementById('sendBtn'),clearBtn=document.getElementById('clearBtn');
+  var providerSel=document.getElementById('providerSel'),modelSel=document.getElementById('modelSel'),statusHint=document.getElementById('statusHint');
+  var recBtn=document.getElementById('recBtn'),drawer=document.getElementById('drawer'),drawerMask=document.getElementById('drawerMask'),drawerClose=document.getElementById('drawerClose'),drawerBd=document.getElementById('drawerBd');
+  var quickPick=document.getElementById('quickPick');
+  var history=[],busy=false,providers={},order=[],recData=null;
+
+  if(window.marked){marked.setOptions({gfm:true,breaks:true});}
+
+  function scrollBottom(){chat.scrollTop=chat.scrollHeight;}
+  function md(text){try{return marked.parse(text);}catch(e){return String(text).replace(/&/g,'&amp;').replace(/</g,'&lt;');}}
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+  function freshEmpty(){
+    var e=document.createElement('div');e.className='empty';
+    e.innerHTML='<div class="mark">Z/</div><h1>有什么可以帮你？</h1><p>选择模型、输入问题开始对话。<br>支持多轮上下文、Markdown 与流式输出。</p><div class="pick" id="quickPick"></div>';
+    buildQuickPick(e.querySelector('#quickPick'));
+    return e;
+  }
+
+  function buildQuickPick(container){
+    if(!container)return;
+    container.innerHTML='';
+    order.slice(0,3).forEach(function(id){
+      var p=providers[id];if(!p)return;
+      var b=document.createElement('button');
+      b.innerHTML=esc(p.short||p.name)+(p.recommended?'<b>推荐</b>':'');
+      b.title=p.name+' · '+p.tierLabel;
+      b.addEventListener('click',function(){providerSel.value=id;setModels(p.models,p.defaultModel);updateStatus();input.focus();});
+      container.appendChild(b);
+    });
+  }
+
+  function addMsg(role,text){
+    if(empty&&empty.parentNode)empty.remove();
+    var wrap=document.createElement('div');wrap.className='msg '+(role==='user'?'user':'assistant');
+    var av=document.createElement('div');av.className='avatar';av.textContent=role==='user'?'YOU':'AI';
+    var bubble=document.createElement('div');bubble.className='bubble';
+    var body=document.createElement('div');body.className='md';
+    bubble.appendChild(body);wrap.appendChild(av);wrap.appendChild(bubble);inner.appendChild(wrap);
+    if(role==='user'){body.textContent=text;}else{body.innerHTML=md(text);}
+    scrollBottom();
+    return {bubble:bubble,body:body};
+  }
+
+  function showError(text){
+    if(empty&&empty.parentNode)empty.remove();
+    var d=document.createElement('div');d.className='err';d.textContent=text;
+    inner.appendChild(d);scrollBottom();
+  }
+
+  function setModels(list,def){
+    modelSel.innerHTML='';
+    (list||[]).forEach(function(m){var o=document.createElement('option');o.value=m;o.textContent=m;if(m===def)o.selected=true;modelSel.appendChild(o);});
+  }
+
+  function updateStatus(){
+    var cur=providers[providerSel.value];
+    if(!cur){statusHint.textContent='';return;}
+    if(!cur.configured){statusHint.textContent='⚠ '+cur.short+' 密钥未配置';statusHint.style.color='#e05a5a';}
+    else{statusHint.textContent='● '+cur.tierLabel+' · 就绪';statusHint.style.color='';}
+  }
+
+  function buildProviderSelect(){
+    providerSel.innerHTML='';
+    order.forEach(function(id){
+      var p=providers[id];if(!p)return;
+      var o=document.createElement('option');o.value=id;
+      o.textContent=p.name+'（'+p.tierLabel+'）'+(p.recommended?' ★':'');
+      providerSel.appendChild(o);
+    });
+    // 默认选第一个已配置且推荐的线路
+    var first=order.find(function(id){var p=providers[id];return p&&p.configured&&p.recommended;})||order[0];
+    if(first)providerSel.value=first;
+  }
+
+  function buildRecPanel(){
+    var r=recData||{};
+    var h='<div class="rec-box"><h3>'+esc(r.headline||'模型选型结论')+'</h3><p>'+esc(r.summary||'')+'</p>';
+    var av=r.avoid||[];
+    if(av.length){h+='<div class="rec-avoid"><h4>不建议作为主力</h4><ul>';av.forEach(function(x){h+='<li>'+esc(x)+'</li>';});h+='</ul></div>';}
+    h+='</div>';
+    order.forEach(function(id){
+      var p=providers[id];if(!p)return;
+      var tc=p.tier==='permanent'?'permanent':(p.tier==='daily'?'daily':'');
+      h+='<div class="pcard'+(p.recommended?' rec':'')+'">';
+      h+='<div class="pcard-top"><span class="pcard-rank">#'+p.rank+'</span><span class="pcard-name">'+esc(p.name)+'</span><span class="tier '+tc+'">'+esc(p.tierLabel)+'</span>'+(p.recommended?'<span class="tier permanent">推荐</span>':'')+'</div>';
+      h+='<div class="pcard-free">'+esc(p.free)+'</div>';
+      h+='<div class="pcard-meta"><b>认证：</b>'+esc(p.auth)+'<br><b>限制：</b>'+esc(p.limit)+'</div>';
+      h+='<div class="pcard-pn"><span class="pro">✓ '+esc(p.pros)+'</span><br><span>✕ '+esc(p.cons)+'</span></div>';
+      h+='<button class="pcard-use" data-id="'+id+'">'+(p.configured?'使用此线路 →':'选用（需先配置密钥）→')+'</button>';
+      h+='</div>';
+    });
+    drawerBd.innerHTML=h;
+    Array.prototype.forEach.call(drawerBd.querySelectorAll('.pcard-use'),function(btn){
+      btn.addEventListener('click',function(){
+        var id=btn.getAttribute('data-id');providerSel.value=id;
+        var p=providers[id];setModels(p.models,p.defaultModel);updateStatus();
+        closeDrawer();input.focus();
+      });
+    });
+  }
+
+  function openDrawer(){buildRecPanel();drawer.classList.add('open');drawerMask.classList.add('open');}
+  function closeDrawer(){drawer.classList.remove('open');drawerMask.classList.remove('open');}
+  recBtn.addEventListener('click',openDrawer);drawerClose.addEventListener('click',closeDrawer);drawerMask.addEventListener('click',closeDrawer);
+
+  async function loadProviders(){
+    try{
+      var r=await fetch('./api/providers'),d=await r.json();
+      recData=d.recommendation||null;
+      (d.providers||[]).forEach(function(p){providers[p.id]=p;order.push(p.id);});
+      buildProviderSelect();
+      var cur=providers[providerSel.value];
+      if(cur){setModels(cur.models,cur.defaultModel);}
+      updateStatus();
+      buildQuickPick(document.getElementById('quickPick'));
+    }catch(e){statusHint.textContent='无法读取配置';}
+  }
+
+  providerSel.addEventListener('change',function(){var cur=providers[providerSel.value];if(cur){setModels(cur.models,cur.defaultModel);updateStatus();}});
+
+  function autoGrow(){input.style.height='auto';input.style.height=Math.min(input.scrollHeight,160)+'px';}
+  input.addEventListener('input',autoGrow);
+  input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
+  sendBtn.addEventListener('click',send);
+  clearBtn.addEventListener('click',function(){history=[];inner.innerHTML='';empty=freshEmpty();inner.appendChild(empty);buildQuickPick(document.getElementById('quickPick'));input.focus();});
+
+  async function send(){
+    if(busy)return;
+    var text=input.value.trim();if(!text)return;
+    var cur=providers[providerSel.value];
+    if(cur&&!cur.configured){showError('该线路尚未就绪。'+(cur.type==='workers-ai'?'Workers AI 需在 Worker 绑定 [ai] 后重新部署。':'请先配置 '+cur.name+' 的 API Key。'));return;}
+    busy=true;sendBtn.disabled=true;input.value='';autoGrow();
+    addMsg('user',text);
+    history.push({role:'user',content:text});
+    var view=addMsg('assistant','');
+    var caret=document.createElement('span');caret.className='caret';view.bubble.appendChild(caret);
+    var full='';
+    try{
+      var res=await fetch('./api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider:providerSel.value,model:modelSel.value,messages:history})});
+      if(!res.ok){
+        var d={};try{d=await res.json();}catch(e){}
+        throw new Error(d.error||('请求失败 HTTP '+res.status));
+      }
+      var reader=res.body.getReader(),dec=new TextDecoder(),buf='';
+      while(true){
+        var re=await reader.read();if(re.done)break;
+        buf+=dec.decode(re.value,{stream:true});var idx;
+        while((idx=buf.indexOf('\n'))!==-1){
+          var line=buf.slice(0,idx).trim();buf=buf.slice(idx+1);
+          if(!line.startsWith('data:'))continue;
+          var data=line.slice(5).trim();if(!data||data==='[DONE]')continue;
+          var obj={};try{obj=JSON.parse(data);}catch(e){continue;}
+          if(obj.error){throw new Error(obj.error);}
+          if(obj.delta){full+=obj.delta;view.body.innerHTML=md(full);scrollBottom();}
+        }
+      }
+      caret.remove();view.body.innerHTML=md(full);
+      if(full)history.push({role:'assistant',content:full});else view.body.textContent='（无返回内容）';
+    }catch(e){
+      caret.remove();view.body.textContent='';
+      view.body.textContent='出错了：'+(e.message||e);
+      view.bubble.classList.add('err');
+    }finally{busy=false;sendBtn.disabled=false;input.focus();}
+  }
+
+  loadProviders();
+})();
+</script>
+</body>
+</html>
